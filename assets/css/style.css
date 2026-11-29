@@ -67,11 +67,23 @@ a.svx-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(11,
 
 /* ---- Product page: full-width showcase ---- */
 .svx-crumbs { padding: 12px clamp(16px, 3vw, 48px); }
-.svx-showcase { background: #6f7090; line-height: 0; }
+.svx-showcase { background: #fff; line-height: 0; }
 .svx-showcase .carousel-item { text-align: center; }
 .svx-showcase-img { display: block; width: 100%; height: auto; cursor: zoom-in; }
-.svx-showcase .carousel-control-prev, .svx-showcase .carousel-control-next { width: 6%; }
+.svx-showcase .carousel-control-prev, .svx-showcase .carousel-control-next { width: 6%; min-width: 56px; opacity: 1; }
+/* Product images have a white background, so the arrows and dots need their own colour to stay visible. */
+.svx-showcase .carousel-control-prev-icon, .svx-showcase .carousel-control-next-icon {
+  width: 46px; height: 46px; border-radius: 50%; background-color: var(--svx-teal); background-size: 45% 45%;
+  box-shadow: 0 4px 14px rgba(11,27,46,.28); transition: background-color .2s, transform .2s; }
+.svx-showcase .carousel-control-prev:hover .carousel-control-prev-icon,
+.svx-showcase .carousel-control-next:hover .carousel-control-next-icon,
+.svx-showcase .carousel-control-prev:focus-visible .carousel-control-prev-icon,
+.svx-showcase .carousel-control-next:focus-visible .carousel-control-next-icon { background-color: #0b6b6d; transform: scale(1.08); }
 .svx-showcase .carousel-indicators { margin-bottom: .6rem; }
+.svx-showcase .carousel-indicators [data-bs-target] { background-color: var(--svx-teal); opacity: .35; }
+.svx-showcase .carousel-indicators .active { opacity: 1; }
+@media (max-width: 576px) {
+  .svx-showcase .carousel-control-prev-icon, .svx-showcase .carousel-control-next-icon { width: 34px; height: 34px; } }
 .svx-fs-btn { position: absolute; top: 12px; right: 12px; z-index: 5; width: 42px; height: 42px;
   border: 0; border-radius: 10px; background: rgba(0,0,0,.45); color: #fff; font-size: 1.1rem; }
 .svx-fs-btn:hover { background: rgba(0,0,0,.75); }
